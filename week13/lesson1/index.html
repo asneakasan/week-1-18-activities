@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 13 · Lesson 1 — Images & Video</title>
+
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.5;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    video {
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Media Gallery &amp; Captioned Video</h1>
+
+    <section class="gallery" aria-label="Image gallery">
+
+      <!-- Image 1: Responsive image -->
+      <figure>
+        <img
+          src="assets/img/hero-800.jpg"
+          srcset="assets/img/hero-400.jpg 400w,
+                  assets/img/hero-800.jpg 800w"
+          sizes="(max-width: 600px) 100vw, 800px"
+          alt="Main hero image"
+          width="800"
+          height="533"
+        />
+        <figcaption>1. Lab overview (responsive srcset)</figcaption>
+      </figure>
+
+      <!-- Image 2 -->
+      <figure>
+        <img
+          src="assets/img/gallery-2.jpg"
+          alt="Network equipment and Ethernet cables"
+          width="800"
+          height="533"
+          loading="lazy"
+        />
+        <figcaption>2. Network equipment</figcaption>
+      </figure>
+
+      <!-- Image 3 -->
+      <figure>
+        <img
+          src="assets/img/gallery-3.jpg"
+          alt="Developer desk with computer"
+          width="800"
+          height="533"
+          loading="lazy"
+        />
+        <figcaption>3. Developer workspace</figcaption>
+      </figure>
+
+      <!-- Image 4 -->
+      <figure>
+        <img
+          src="assets/img/gallery-4.jpg"
+          alt="Server equipment"
+          width="800"
+          height="533"
+          loading="lazy"
+        />
+        <figcaption>4. Server equipment</figcaption>
+      </figure>
+
+      <!-- Image 5 -->
+      <figure>
+        <img
+          src="assets/img/gallery-5.jpg"
+          alt="Network topology notes"
+          width="800"
+          height="533"
+          loading="lazy"
+        />
+        <figcaption>5. Network planning</figcaption>
+      </figure>
+
+      <!-- Image 6 -->
+      <figure>
+        <img
+          src="assets/img/gallery-6.jpg"
+          alt="Students working on a laptop"
+          width="800"
+          height="533"
+          loading="lazy"
+        />
+        <figcaption>6. Web development activity</figcaption>
+      </figure>
+
+    </section>
+
+    <!-- Captioned Video -->
+    <section aria-label="Captioned video">
+      <h2>Short Clip</h2>
+
+      <video controls poster="assets/media/poster.jpg">
+
+        <source src="assets/media/demo.webm" type="video/webm" />
+        <source src="assets/media/demo.mp4" type="video/mp4" />
+
+        <track
+          kind="captions"
+          src="assets/media/captions.vtt"
+          srclang="en"
+          label="English"
+          default
+        />
+
+        Your browser does not support embedded HTML5 video.
+
+        <a href="assets/media/demo.mp4" download>
+          Download the MP4 video clip
+        </a>.
+
+      </video>
+    </section>
+
+  </main>
+</body>
+</html>
